@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aliencodez — Landing</title>
+  <style>
+    /* Minimal reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; overflow: hidden; }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #000 0%, #002725 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #dff9f0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* animated particle stars */
+    @keyframes twinkle {
+      0%,100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #dff9f0;
+      border-radius: 50%;
+      animation: twinkle 2.5s infinite ease-in-out;
+    }
+
+    /* Card that holds the logo */
+    .logo-wrap{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:16px;
+      padding:48px;
+      border-radius:16px;
+      text-align:center;
+      backdrop-filter: blur(8px);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    img.logo{
+      width: auto;
+      max-width: 100%;
+      height: 160px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    
+
+    .brand{ font-size:16px; opacity:0.9; letter-spacing:1px; }
+
+    /* small <title> prompt text */
+    .hint {
+      font-size:12px;
+      opacity:0.6;
+      position:absolute;
+      bottom:20px;
+      width:100%;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <!-- generate a few twinkling stars -->
+  <div id="stars"></div>
+
+  <div class="logo-wrap">
+      <img class="logo" src="/assets/aliencodez-concept4-alien-mint.svg" alt="Aliencodez logo" />
+  </div>
+
+  <script>
+    // create random stars
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 50; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 3) + 's';
+      star.style.transform = `scale(${Math.random() * 0.6 + 0.4})`;
+      starsContainer.appendChild(star);
+    }
+
+    // simple hover interaction: scale logo and show alien eyes
+    const logo = document.querySelector('.logo');
+    logo.addEventListener('mouseenter', () => {
+      logo.style.transform = 'scale(1.1) rotate(360deg)';
+    });
+    logo.addEventListener('mouseleave', () => {
+      logo.style.transform = '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="240" viewBox="0 0 340 240">
+  <!-- Concept 4: Code bracket face (negative-space) + lowercase wordmark - Alien Mint palette -->
+  <defs>
+    <style>text { font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-weight:600; }</style>
+  </defs>
+  <g transform="translate(5,40)">
+    <!-- Bracket face -->
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="160" height="160" rx="32" fill="#E8FFF4"/>
+      <path d="M38 48 h10 a8 8 0 0 1 8 8 v48 a8 8 0 0 1 -8 8 h-10" stroke="#00695C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M122 48 h-10 a8 8 0 0 0 -8 8 v48 a8 8 0 0 0 8 8 h10" stroke="#004D40" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- mouth (colon-like) -->
+      <circle cx="80" cy="96" r="6" fill="#004D40" opacity="0.95"/>
+    </g>
+
+    <!-- wordmark -->
+    <g transform="translate(200,68)">
+      <text x="0" y="16" font-size="52" fill="#004D40">alien</text>
+      <!-- split 'codez' so we can underline just the 'z' -->
+      <text x="0" y="64" font-size="40" fill="#004D40">code</text>
+      <text x="92" y="64" font-size="40" fill="#004D40">z</text>
+
+      <!-- animated underline under the 'z' (phasing out and in) -->
+      <rect x="88" y="74" width="28" height="4" rx="2" fill="#00695C" opacity="1">
+        <animate attributeName="opacity" values="1;0.18;1" dur="2s" repeatCount="indefinite" />
+      </rect>
+    </g>
+  </g>
+</svg>
